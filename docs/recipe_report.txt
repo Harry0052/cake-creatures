@@ -1,0 +1,22 @@
+Cake Creatures content report: 19 parts (4 bases), 12 recipes, 4 moods, 4 trays.
+
+   1. Berry Bunny       (bunny + berry)
+   2. Pistachio Bunny   (bunny + pistachio)   -> opens the Garden tray
+   3. Plum Bunny        (bunny + plum)
+   4. Berry Kitten      (kitten + berry)
+   5. Pistachio Kitten  (kitten + pistachio)   -> opens the Party tray
+   6. Plum Kitten       (kitten + plum)
+   7. Berry Bear        (bear + berry)
+   8. Pistachio Bear    (bear + pistachio)   -> opens the Cosy tray
+   9. Plum Bear         (bear + plum)
+  10. Berry Chick       (chick + berry)
+  11. Pistachio Chick   (chick + pistachio)
+  12. Plum Chick        (chick + plum)
+
+All 12 recipes found in 12 bakes (one bake each - no grinding).
+Every tray opened and all 19 parts became usable.
+
+192 creatures made: every recipe works on all 4 bases in all 4 moods.
+Every part's place is inside the cake's frame on all 4 bases.
+
+RESULT: every recipe can be found by a player, every tray opens, and every recipe works on every base in every mood

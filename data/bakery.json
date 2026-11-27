@@ -1,0 +1,61 @@
+{
+	"_comment": "Cake Creatures content. A cake needs a base, a frosting, ears and eyes (a topping is optional). The ears decide the animal and the frosting its flavour: those two make the recipe (12 in all, 4 ears x 3 frostings), listed in the album with their ingredients - no guessing. The base gives the body shape and the eyes the mood. Trays are themed sets of ingredients that open as recipes are discovered ('needs' = recipes found).",
+	"parts": [
+		{"id": "cupcake", "kind": "base", "name": "Cupcake", "tray": "basics"},
+		{"id": "layer", "kind": "base", "name": "Layer cake", "tray": "basics"},
+		{"id": "donut", "kind": "base", "name": "Donut", "tray": "party"},
+		{"id": "roll", "kind": "base", "name": "Swiss roll", "tray": "cosy"},
+		{"id": "berry", "kind": "frosting", "name": "Berry", "color": "EE9CBA", "tray": "basics"},
+		{"id": "pistachio", "kind": "frosting", "name": "Pistachio", "color": "A3C9A3", "tray": "basics"},
+		{"id": "plum", "kind": "frosting", "name": "Plum", "color": "9C7FA0", "tray": "garden"},
+		{"id": "bunny", "kind": "ears", "name": "Bunny ears", "animal": "Bunny", "tray": "basics"},
+		{"id": "kitten", "kind": "ears", "name": "Kitten ears", "animal": "Kitten", "tray": "basics"},
+		{"id": "bear", "kind": "ears", "name": "Bear ears", "animal": "Bear", "tray": "garden"},
+		{"id": "chick", "kind": "ears", "name": "Chick feathers", "animal": "Chick", "tray": "party"},
+		{"id": "round", "kind": "eyes", "name": "Happy eyes", "mood": "happy", "tray": "basics"},
+		{"id": "sleepy", "kind": "eyes", "name": "Sleepy eyes", "mood": "sleepy", "tray": "basics"},
+		{"id": "sparkly", "kind": "eyes", "name": "Sparkly eyes", "mood": "excited", "tray": "garden"},
+		{"id": "googly", "kind": "eyes", "name": "Googly eyes", "mood": "silly", "tray": "cosy"},
+		{"id": "sprinkles", "kind": "topping", "name": "Sprinkles", "tray": "basics"},
+		{"id": "cherry", "kind": "topping", "name": "Cherry", "tray": "garden"},
+		{"id": "star", "kind": "topping", "name": "Sugar star", "tray": "party"},
+		{"id": "candle", "kind": "topping", "name": "Candle", "tray": "cosy"}
+	],
+	"slots": [
+		{"id": "frosting", "kind": "frosting", "needed": true, "hint": "Add some frosting!"},
+		{"id": "ears", "kind": "ears", "needed": true, "hint": "Add some ears!"},
+		{"id": "eyes", "kind": "eyes", "needed": true, "hint": "Add some eyes!"},
+		{"id": "topping", "kind": "topping", "needed": false, "hint": ""}
+	],
+	"trays": [
+		{"id": "basics", "name": "Basics", "needs": 0, "color": "FFE1B5"},
+		{"id": "garden", "name": "Garden", "needs": 2, "color": "A3C9A3"},
+		{"id": "party", "name": "Party", "needs": 5, "color": "EE9CBA"},
+		{"id": "cosy", "name": "Cosy", "needs": 8, "color": "C7B3CC"}
+	],
+	"recipes": [
+		{"id": "berry_bunny", "name": "Berry Bunny", "ears": "bunny", "frosting": "berry"},
+		{"id": "mint_bunny", "name": "Pistachio Bunny", "ears": "bunny", "frosting": "pistachio"},
+		{"id": "plum_bunny", "name": "Plum Bunny", "ears": "bunny", "frosting": "plum"},
+		{"id": "berry_kitten", "name": "Berry Kitten", "ears": "kitten", "frosting": "berry"},
+		{"id": "mint_kitten", "name": "Pistachio Kitten", "ears": "kitten", "frosting": "pistachio"},
+		{"id": "plum_kitten", "name": "Plum Kitten", "ears": "kitten", "frosting": "plum"},
+		{"id": "berry_bear", "name": "Berry Bear", "ears": "bear", "frosting": "berry"},
+		{"id": "mint_bear", "name": "Pistachio Bear", "ears": "bear", "frosting": "pistachio"},
+		{"id": "plum_bear", "name": "Plum Bear", "ears": "bear", "frosting": "plum"},
+		{"id": "berry_chick", "name": "Berry Chick", "ears": "chick", "frosting": "berry"},
+		{"id": "mint_chick", "name": "Pistachio Chick", "ears": "chick", "frosting": "pistachio"},
+		{"id": "plum_chick", "name": "Plum Chick", "ears": "chick", "frosting": "plum"}
+	],
+	"moods": [
+		{"id": "happy", "name": "happy"},
+		{"id": "sleepy", "name": "sleepy"},
+		{"id": "excited", "name": "excited"},
+		{"id": "silly", "name": "silly"}
+	],
+	"backgrounds": [
+		{"id": "sunny", "name": "Sunny bakery", "wall": "FFE9C9", "shelf": "C99A6B", "trim": "EE9CBA"},
+		{"id": "starry", "name": "Starry bakery", "wall": "4F4163", "shelf": "8E6A86", "trim": "FFE1B5"}
+	],
+	"tuning": {"shelf_slots": 12, "undo_depth": 20, "reveal_secs": 2.6}
+}

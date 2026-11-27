@@ -1,0 +1,57 @@
+{
+	"title": "Cake Creatures",
+	"sweeps": [
+		{"label": "Every recipe can be found by a player and works on every base in every mood (content report)", "file": "docs/recipe_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every recipe can be found"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Every base has compatible traits.",
+			"how": "All four bases share the same set of places (frosting, face, both ears, topping, tail), and every place sits inside the cake's frame. Every one of the 15 parts goes onto every base, snapping to its own place. Every recipe is baked on every base in every mood (192 creatures), and each resolves to the right recipe, name and mood. Every base is drawn with every pair of eyes.",
+			"tests": ["test_cake.gd::test_t01_every_base_takes_every_part", "test_cake.gd::test_parts_snap_to_their_own_place"],
+			"bot": ["berry frosting dragged onto the cake", "bunny ears tapped on"]},
+		{"id": "T02", "text": "Missing slot shows obvious guidance.",
+			"how": "A cake needs frosting, ears and eyes (a topping is optional). Pressing Bake with a gap bakes nothing: the empty place glows on the cake with a dashed outline, the tray turns to that kind of part, and a short line says what to add ('Add some frosting!'). The line goes away once the part is on.",
+			"tests": ["test_cake.gd::test_t02_missing_slot_gives_obvious_guidance", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the frosting place glows on the cake", "and a short line says what to add"]},
+		{"id": "T03", "text": "Cake customizations persist exactly.",
+			"how": "Every change to the cake is saved at once: base, frosting, ears, eyes, topping and the undo history come back exactly after the app is closed. Every friend on the shelf keeps its parts, name, mood, place and favourite heart, and the bakery's background is kept. Loading a good save twice changes nothing.",
+			"tests": ["test_cake.gd::test_t03_cake_customisations_persist_exactly", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the decorated cake is saved exactly"]},
+		{"id": "T04", "text": "Repeated recipe does not dupe reward.",
+			"how": "A recipe joins the album once, however often it is baked (even twice in one frame); a mood is listed once; a tray opens once. Baking again always gives a friend for the shelf, but no second discovery.",
+			"tests": ["test_cake.gd::test_t04_repeated_recipe_does_not_dupe_reward", "test_cake.gd::test_trays_open_by_recipes_found"],
+			"bot": ["still one recipe: no second reward", "and the mood is counted once"]},
+		{"id": "T05", "text": "Offline play no logins.",
+			"how": "No script uses a network API, opens a link or another app, asks for a permission, has a text field, or reads anything that identifies the device. The Android export requests no network permission, and the save holds nothing personal.",
+			"tests": ["test_cake.gd::test_t05_offline_play_no_logins", "test_kit.gd::test_game_needs_no_network"]},
+		{"id": "T06", "text": "Effects calm and optional.",
+			"how": "Every mood moves slowly (at most about one and a half bounces a second), with small hops and tilts; the sparkle changes gently from frame to frame and nothing flashes. With reduce motion on, the creatures stand still and the reveal is quick with no glow. Music and every sound can be turned off.",
+			"tests": ["test_cake.gd::test_t06_effects_calm_and_optional", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"],
+			"bot": ["'All sound off' silences everything"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "A hint shows dragging a part onto the cake, then pressing Bake. The first cake is guided and ends with the first creature.", "bot": ["the first cake is guided", "a new friend"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification. Any drag in progress is dropped and the cake is saved. A real call needs a device.", "bot": ["the decorated cake is saved exactly"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the decorated cake is saved exactly"]},
+		{"case": "Rapid double tapping", "how": "A part already on the cake changes nothing when tapped again. Bake is disabled during the reveal, and a recipe joins the album once. Random taps are part of the soak and the stress test.", "tests": ["test_cake.gd::test_parts_snap_to_their_own_place", "test_cake.gd::test_t04_repeated_recipe_does_not_dupe_reward", "test_cake.gd::test_random_decorating_stress"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A part dragged off the cake (or off the screen) goes back to its tray and changes nothing. The soak drags touches past the edges.", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The rules never read time. Moods are a function of elapsed seconds, so they move at the same speed at any frame rate.", "tests": ["test_cake.gd::test_t06_effects_calm_and_optional"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion", "test_cake.gd::test_t06_effects_calm_and_optional"], "bot": ["'All sound off' silences everything"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network", "test_cake.gd::test_t05_offline_play_no_logins"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_cake.gd::test_save_repair"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Two bakes in one frame find one recipe; trays are counted from the album, so they open once.", "tests": ["test_cake.gd::test_t04_repeated_recipe_does_not_dupe_reward"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 3,000 random decorating actions (parts, undo, reset, bake, moves, favourites). After every 300 the save is still valid (repairing it changes nothing).", "tests": ["test_cake.gd::test_random_decorating_stress"]},
+		{"case": "Undo, the shelf and trays", "how": "Undo is bounded and reset can be undone. A full shelf replaces the oldest friend that isn't a favourite, and never a favourite. Trays open in order and every recipe can be reached.", "tests": ["test_cake.gd::test_undo_and_reset", "test_cake.gd::test_shelf_keeps_favourites", "test_cake.gd::test_trays_open_by_recipes_found"], "bot": ["undo takes the sprinkles off", "locked bear ears don't go on", "a favourite", "dragged along the shelf", "the starry bakery"]}
+	],
+	"not_tested": [
+		"Play by real children on a physical phone or tablet.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}
